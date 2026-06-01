@@ -1,5 +1,8 @@
 # Straighliner
 
+Client -> https://straightliner.c-chapellier.com
+API -> https://api.c-chapellier.com/straightliner/docs
+
 ## To DO
 
 ### UI
