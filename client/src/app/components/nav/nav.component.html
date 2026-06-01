@@ -1,0 +1,175 @@
+<header class="bg-white px-4 sm:px-8 py-3 sm:py-4 flex justify-between items-center shadow-lg animate-fade-in relative">
+  <h1 class="text-lg sm:text-2xl font-bold">
+    <a [routerLink]="['/']" class="text-primary flex items-center gap-2">
+      <img src="logo_title.svg" alt="StraightLiner Logo" class="h-6 sm:h-8" />
+    </a>
+  </h1>
+
+  <!-- Mobile Menu Button -->
+  <button
+    class="sm:hidden text-text hover:text-primary transition-colors"
+    (click)="toggleMobileMenu()"
+    [attr.aria-label]="mobileMenuOpen() ? 'Close menu' : 'Open menu'"
+  >
+    <i class="material-icons">{{ mobileMenuOpen() ? 'close' : 'menu' }}</i>
+  </button>
+
+  <!-- Desktop Navigation -->
+  <nav class="hidden sm:flex items-center gap-3 md:gap-6">
+    @if (authUser()) {
+      <span class="font-medium hidden md:inline-block text-sm"> Welcome, {{ authUser()!.firstname }} ! </span>
+    }
+    <a
+      [routerLink]="['/map']"
+      class="text-text hover:text-primary transition-colors flex items-center gap-1 text-sm md:text-base"
+    >
+      <i class="material-icons text-lg md:text-xl">map</i>
+      <span class="hidden md:inline">Map</span>
+    </a>
+    <a
+      [routerLink]="['/missions']"
+      class="text-text hover:text-primary transition-colors flex items-center gap-1 text-sm md:text-base"
+    >
+      <i class="material-icons text-lg md:text-xl">list</i>
+      <span class="hidden md:inline">Missions</span>
+    </a>
+    <a
+      [routerLink]="['/users']"
+      class="text-text hover:text-primary transition-colors flex items-center gap-1 text-sm md:text-base"
+    >
+      <i class="material-icons text-lg md:text-xl">group</i>
+      <span class="hidden md:inline">Users</span>
+    </a>
+    <a
+      href="mailto:chapellier.corentin@icloud.com"
+      class="text-text hover:text-primary transition-colors flex items-center gap-1 text-sm md:text-base"
+    >
+      <i class="material-icons text-lg md:text-xl">mail</i>
+      <span class="hidden md:inline">Contact</span>
+    </a>
+    <a
+      [routerLink]="['/mission/new']"
+      class="bg-white text-primary px-3 sm:px-4 py-2 rounded-full font-medium hover:bg-opacity-90 transition-all transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-primary shadow-md text-xs sm:text-sm"
+    >
+      <span class="flex items-center gap-1">
+        <i class="material-icons text-sm md:text-base">add</i>
+        <span class="hidden sm:inline">New Mission</span>
+      </span>
+    </a>
+    @if (authUser()) {
+      <div class="relative group">
+        <button
+          class="profile-button text-text group-hover:text-primary transition-colors flex items-center focus:outline-none"
+          title="Account Menu"
+        >
+          <i class="material-icons">person</i>
+        </button>
+
+        <div
+          class="dropdown-menu invisible group-hover:visible opacity-0 group-hover:opacity-100 absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-10 transition-all duration-200"
+        >
+          <a
+            [routerLink]="['/user', 'me']"
+            class="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors flex items-center gap-2"
+          >
+            <i class="material-icons text-sm">account_circle</i>
+            <span>My Profile</span>
+          </a>
+          <button
+            class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors flex items-center gap-2"
+            (click)="logout()"
+          >
+            <i class="material-icons text-sm">logout</i>
+            <span>Log out</span>
+          </button>
+        </div>
+      </div>
+    } @else {
+      <a
+        [routerLink]="['/login']"
+        class="bg-white text-primary px-3 sm:px-4 py-2 rounded-full font-medium hover:bg-opacity-90 transition-all focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-primary shadow-md text-xs sm:text-sm"
+      >
+        <span class="flex items-center gap-1">
+          <i class="material-icons text-sm">login</i>
+          <span class="hidden sm:inline">Sign In</span>
+        </span>
+      </a>
+    }
+  </nav>
+
+  <!-- Mobile Navigation Menu -->
+  @if (mobileMenuOpen()) {
+    <div class="absolute top-full left-0 right-0 bg-white shadow-lg sm:hidden z-20 border-t border-gray-200 w-full">
+      <nav class="flex flex-col p-4 space-y-3">
+        @if (authUser()) {
+          <span class="font-medium text-sm py-2 px-2"> Welcome, {{ authUser()!.firstname }} ! </span>
+        }
+        <a
+          [routerLink]="['/map']"
+          class="text-text hover:text-primary transition-colors flex items-center gap-2 py-2 px-2 text-sm"
+          (click)="toggleMobileMenu()"
+        >
+          <i class="material-icons">map</i>
+          <span>Map</span>
+        </a>
+        <a
+          [routerLink]="['/missions']"
+          class="text-text hover:text-primary transition-colors flex items-center gap-2 py-2 px-2 text-sm"
+          (click)="toggleMobileMenu()"
+        >
+          <i class="material-icons">list</i>
+          <span>Missions</span>
+        </a>
+        <a
+          [routerLink]="['/users']"
+          class="text-text hover:text-primary transition-colors flex items-center gap-2 py-2 px-2 text-sm"
+          (click)="toggleMobileMenu()"
+        >
+          <i class="material-icons">group</i>
+          <span>Users</span>
+        </a>
+        <a
+          href="mailto:chapellier.corentin@icloud.com"
+          class="text-text hover:text-primary transition-colors flex items-center gap-2 py-2 px-2 text-sm"
+        >
+          <i class="material-icons">mail</i>
+          <span>Contact</span>
+        </a>
+        <a
+          [routerLink]="['/mission/new']"
+          class="bg-primary text-white px-4 py-2 rounded-full font-medium hover:bg-primary-dark transition-all flex items-center justify-center gap-2 text-sm"
+          (click)="toggleMobileMenu()"
+        >
+          <i class="material-icons">add</i>
+          <span>New Mission</span>
+        </a>
+        @if (authUser()) {
+          <a
+            [routerLink]="['/user', 'me']"
+            class="text-text hover:text-primary transition-colors flex items-center gap-2 py-2 px-2 text-sm border-t border-gray-200 mt-2 pt-3"
+            (click)="toggleMobileMenu()"
+          >
+            <i class="material-icons">account_circle</i>
+            <span>My Profile</span>
+          </a>
+          <button
+            class="w-full text-left px-2 py-2 text-sm text-text hover:text-primary transition-colors flex items-center gap-2"
+            (click)="logout()"
+          >
+            <i class="material-icons">logout</i>
+            <span>Log out</span>
+          </button>
+        } @else {
+          <a
+            [routerLink]="['/login']"
+            class="text-primary hover:text-primary-dark transition-colors flex items-center gap-2 py-2 px-2 text-sm border-t border-gray-200 mt-2 pt-3 font-medium"
+            (click)="toggleMobileMenu()"
+          >
+            <i class="material-icons">login</i>
+            <span>Sign In</span>
+          </a>
+        }
+      </nav>
+    </div>
+  }
+</header>

@@ -1,0 +1,11 @@
+<div class="flex flex-col min-h-screen bg-primary-lightest">
+  <app-nav></app-nav>
+  <div class="flex-grow">
+    <router-outlet></router-outlet>
+  </div>
+  @if (showFooter()) {
+    <app-footer></app-footer>
+  }
+  <app-notification></app-notification>
+  <app-loading-indicator></app-loading-indicator>
+</div>

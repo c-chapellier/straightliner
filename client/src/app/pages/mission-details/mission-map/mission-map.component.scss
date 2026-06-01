@@ -1,0 +1,35 @@
+@import "node_modules/ol/ol.css";
+
+#map {
+  position: relative;
+  /* Prevent double-tap and pinch zoom on map */
+  touch-action: none;
+}
+
+button {
+  &.active {
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.ol-fullscreen button {
+  bottom: 40px !important;
+  right: 12px !important;
+  top: auto !important;
+  left: auto !important;
+}
+
+@media (max-width: 640px) {
+  #map {
+    position: relative;
+  }
+
+  .ol-fullscreen button {
+    bottom: 40px !important;
+    right: 12px !important;
+  }
+}

@@ -1,0 +1,119 @@
+<div class="w-full p-3 sm:p-4 min-h-[calc(100vh-4rem)]">
+  @if (mission()) {
+    <div class="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between mb-3 sm:mb-4 gap-3">
+      <h1 class="text-xl sm:text-2xl font-bold">{{ mission()?.title }}</h1>
+
+      @if (mission()?.user) {
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
+          <div [routerLink]="['/user', mission()!.user.id]" class="flex items-center cursor-pointer hover:opacity-90">
+            <div
+              class="bg-primary rounded-full w-7 sm:w-8 h-7 sm:h-8 flex items-center justify-center text-white text-xs sm:text-sm font-medium mr-2"
+            >
+              {{ mission()!.user.initial }}
+            </div>
+            <div>
+              <p class="text-xs sm:text-sm font-medium">{{ mission()!.user.fullName }}</p>
+              <p class="text-xs text-gray-500">{{ '@' + mission()!.user.username }}</p>
+            </div>
+          </div>
+          @if (mission()!.missionDateStart) {
+            <div class="text-xs text-gray-500 flex items-center">
+              <i class="material-icons text-xs align-text-bottom mr-1">today</i>
+              {{ mission()!.formattedMissionDate() }}
+            </div>
+          }
+          @if (mission()?.youtubeUrl) {
+            <a
+              [href]="mission()!.youtubeUrl"
+              target="_blank"
+              class="px-3 py-1 bg-red-600 text-white rounded-md hover:bg-red-700 text-xs sm:text-sm flex items-center whitespace-nowrap"
+            >
+              <i class="material-icons text-xs mr-1">play_circle_filled</i> Watch on YouTube
+            </a>
+          }
+          @if (isAuthUserMission() || authService.authUser()?.username === 'corentin') {
+            @if (mission()?.pathFile) {
+              <button
+                (click)="downloadGPX()"
+                class="px-3 py-1 bg-primary text-white rounded-md hover:bg-primary-dark text-xs sm:text-sm flex items-center whitespace-nowrap"
+              >
+                <i class="material-icons text-xs mr-1">download</i> Download GPX
+              </button>
+            }
+            <a
+              [routerLink]="['/mission', mission()!.id, 'edit']"
+              class="px-3 py-1 bg-primary text-white rounded-md hover:bg-primary-dark text-xs sm:text-sm flex items-center whitespace-nowrap"
+            >
+              <i class="material-icons text-xs mr-1">edit</i> Edit
+            </a>
+          }
+        </div>
+      }
+    </div>
+
+    @if (mission()?.description) {
+      <p class="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4">{{ mission()?.description }}</p>
+    }
+
+    @if (mission()?.pathOnLine && mission()!.pathOnLine!.length > 0) {
+      <div class="bg-white p-3 sm:p-4 rounded-lg shadow-sm mb-3 sm:mb-4 overflow-x-auto">
+        <div class="flex items-center justify-start gap-4 sm:gap-8 min-w-max sm:min-w-0">
+          @if (mission()!.isCompleted) {
+            <!-- Medal Display -->
+            <app-medal-display
+              [medal]="mission()!.medal"
+              [showName]="false"
+              [clickable]="true"
+              (medalClick)="openMedalInfo()"
+              class="text-center flex-shrink-0"
+            />
+          }
+
+          <!-- Mission Stats -->
+          @for (stat of missionStats(); track stat.label) {
+            <div class="flex items-center gap-3 sm:gap-4">
+              @if (!$first) {
+                <div class="h-8 sm:h-12 w-px bg-gray-200"></div>
+              }
+              <div>
+                <div class="text-xl sm:text-3xl font-bold text-gray-900">{{ stat.value }}</div>
+                <div class="text-xs sm:text-sm text-gray-500">{{ stat.label }}</div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Overlay Controls -->
+    <div class="mb-3 sm:mb-4 flex flex-col sm:flex-row gap-2 sm:gap-4 items-start sm:items-center">
+      @for (overlay of overlayOptions; track overlay.type) {
+        <div class="flex items-center gap-2">
+          <label class="inline-flex items-center text-xs sm:text-sm">
+            <input
+              type="checkbox"
+              [checked]="overlayVisibility()[overlay.type]"
+              (change)="toggleOverlay(overlay.type)"
+              class="form-checkbox h-4 w-4"
+              [ngClass]="overlay.colorClass"
+            />
+            <span class="ml-2">{{ overlay.label }} ({{ overlay.distance }})</span>
+          </label>
+        </div>
+      }
+    </div>
+
+    <app-mission-map #missionMap [mission]="mission()!" [overlayVisibility]="overlayVisibility()" />
+
+    @if (mission()!.pathOnLine && mission()!.pathOnLine!.length > 0) {
+      <app-mission-chart
+        [mission]="mission()!"
+        [overlayVisibility]="overlayVisibility()"
+        (showHighlightedPoint)="missionMap.showHighlightedPoint($event)"
+        (clearHighlightedPoint)="missionMap.clearHighlightedPoint()"
+      />
+    }
+  }
+</div>
+
+<app-medal-info-popup #medalPopup />

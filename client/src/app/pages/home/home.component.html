@@ -1,0 +1,38 @@
+<div class="min-h-screen flex flex-col">
+  <main class="p-4 sm:p-6 md:p-8 flex-1">
+    <div class="max-w-6xl mx-auto">
+      <!-- Hero Section -->
+      <div class="bg-white rounded-lg sm:rounded-xl shadow-sm p-4 sm:p-6 md:p-8 mb-6 sm:mb-8 animate-fade-in">
+        <div class="flex flex-col md:flex-row items-center gap-4 sm:gap-6 md:gap-8">
+          <div class="flex-1">
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
+              Welcome to StraightLiner
+            </h1>
+            <p class="text-base sm:text-lg md:text-xl text-gray-600 mb-4 sm:mb-6">
+              Track your straight-line missions and challenge yourself to new adventures.
+            </p>
+            <div class="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
+              <a
+                [routerLink]="['/mission/new']"
+                class="inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-primary text-white rounded-full font-medium hover:bg-primary-dark transition-all transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary-light focus:ring-offset-2 shadow-md text-sm sm:text-base"
+              >
+                <i class="material-icons mr-2">add</i>
+                Start New Mission
+              </a>
+              <a
+                [routerLink]="['/map']"
+                class="inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-white text-primary border-2 border-primary rounded-full font-medium hover:bg-primary-lightest transition-all focus:outline-none focus:ring-2 focus:ring-primary-light focus:ring-offset-2 text-sm sm:text-base"
+              >
+                <i class="material-icons mr-2">map</i>
+                Explore Map
+              </a>
+            </div>
+          </div>
+          <div class="flex-1 hidden md:block w-full">
+            <img src="logo.svg" alt="Mission" class="w-full max-w-md mx-auto" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

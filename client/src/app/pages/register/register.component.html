@@ -1,0 +1,232 @@
+<div class="min-h-[calc(100vh-4rem)] bg-primary-lightest py-6 sm:py-12 px-4 flex items-center">
+  <div class="max-w-2xl w-full mx-auto space-y-6 sm:space-y-8">
+    <div>
+      <div class="text-center">
+        <i class="material-icons text-primary text-4xl sm:text-5xl mb-3 sm:mb-4">person_add</i>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2">Create an Account</h2>
+        <p class="text-xs sm:text-sm text-gray-600">Join StraightLiner and start your straight-line adventures</p>
+      </div>
+    </div>
+
+    @if (errorMessage()) {
+      <div
+        class="flex gap-2 items-center bg-red-50 text-red-800 p-3 sm:p-4 rounded-lg border border-red-200 shadow-sm text-sm"
+      >
+        <i class="material-icons text-red-500 flex-shrink-0">error_outline</i>
+        <p>{{ errorMessage() }}</p>
+      </div>
+    }
+
+    <div class="bg-white py-6 sm:py-8 px-4 sm:px-6 md:px-12 shadow-xl rounded-lg sm:rounded-xl">
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="space-y-4 sm:space-y-6">
+        <div>
+          <label for="username" class="block text-xs sm:text-sm font-medium text-gray-700">Username</label>
+          <p class="text-xs text-gray-500 mb-1">
+            4-20 characters, must start with a letter, only letters, numbers, and underscores allowed
+          </p>
+          <div class="mt-1 relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <i class="material-icons text-gray-400 text-lg">person_outline</i>
+            </div>
+            <input
+              type="text"
+              id="username"
+              formControlName="username"
+              placeholder="Choose a username"
+              class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors text-sm"
+            />
+            @if (usernameValidationPending()) {
+              <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                <i class="material-icons text-primary animate-spin text-sm">refresh</i>
+              </div>
+            }
+          </div>
+          @switch (validationError('username')) {
+            @case ('required') {
+              <p class="mt-1 text-xs sm:text-sm text-red-600">Username is required</p>
+            }
+            @case ('minlength') {
+              <p class="mt-1 text-xs sm:text-sm text-red-600">Username must be at least 4 characters</p>
+            }
+            @case ('maxlength') {
+              <p class="mt-1 text-xs sm:text-sm text-red-600">Username cannot exceed 20 characters</p>
+            }
+            @case ('pattern') {
+              <p class="mt-1 text-xs sm:text-sm text-red-600">
+                Username must start with a letter and can only contain letters, numbers, and underscores
+              </p>
+            }
+            @case ('usernameTaken') {
+              <p class="mt-1 text-xs sm:text-sm text-red-600">Username is already taken</p>
+            }
+          }
+        </div>
+
+        <div>
+          <label for="email" class="block text-xs sm:text-sm font-medium text-gray-700">Email</label>
+          <div class="mt-1 relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <i class="material-icons text-gray-400 text-lg">email</i>
+            </div>
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              placeholder="Enter your email"
+              class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors text-sm"
+            />
+            @if (emailValidationPending()) {
+              <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                <i class="material-icons text-primary animate-spin text-sm">refresh</i>
+              </div>
+            }
+          </div>
+          @if (registerForm.get('email')?.hasError('required') && registerForm.get('email')?.touched) {
+            <p class="mt-1 text-xs sm:text-sm text-red-600">Email is required</p>
+          }
+          @if (registerForm.get('email')?.hasError('email') && registerForm.get('email')?.touched) {
+            <p class="mt-1 text-xs sm:text-sm text-red-600">Please enter a valid email</p>
+          }
+          @if (registerForm.get('email')?.hasError('emailTaken') && registerForm.get('email')?.touched) {
+            <p class="mt-1 text-xs sm:text-sm text-red-600">Email is already in use</p>
+          }
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+          <div>
+            <label for="firstname" class="block text-xs sm:text-sm font-medium text-gray-700">First Name</label>
+            <div class="mt-1 relative">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <i class="material-icons text-gray-400 text-lg">badge</i>
+              </div>
+              <input
+                type="text"
+                id="firstname"
+                formControlName="firstname"
+                placeholder="Enter your first name"
+                class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors text-sm"
+              />
+            </div>
+            @switch (validationError('firstname')) {
+              @case ('required') {
+                <p class="mt-1 text-xs sm:text-sm text-red-600">First name is required</p>
+              }
+              @case ('maxlength') {
+                <p class="mt-1 text-xs sm:text-sm text-red-600">First name cannot exceed 50 characters</p>
+              }
+              @case ('pattern') {
+                <p class="mt-1 text-xs sm:text-sm text-red-600">
+                  First name can only contain letters, spaces, hyphens, and apostrophes
+                </p>
+              }
+            }
+          </div>
+
+          <div>
+            <label for="lastname" class="block text-xs sm:text-sm font-medium text-gray-700">Last Name</label>
+            <div class="mt-1 relative">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <i class="material-icons text-gray-400 text-lg">person</i>
+              </div>
+              <input
+                type="text"
+                id="lastname"
+                formControlName="lastname"
+                placeholder="Enter your last name"
+                class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors text-sm"
+              />
+            </div>
+            @switch (validationError('lastname')) {
+              @case ('required') {
+                <p class="mt-1 text-xs sm:text-sm text-red-600">Last name is required</p>
+              }
+              @case ('maxlength') {
+                <p class="mt-1 text-xs sm:text-sm text-red-600">Last name cannot exceed 50 characters</p>
+              }
+              @case ('pattern') {
+                <p class="mt-1 text-xs sm:text-sm text-red-600">
+                  Last name can only contain letters, spaces, hyphens, and apostrophes
+                </p>
+              }
+            }
+          </div>
+        </div>
+
+        <div>
+          <label for="country" class="block text-xs sm:text-sm font-medium text-gray-700">Country</label>
+          <div class="mt-1">
+            <app-country-select formControlName="country"></app-country-select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+          <div>
+            <label for="password" class="block text-xs sm:text-sm font-medium text-gray-700">Password</label>
+            <div class="mt-1 relative">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <i class="material-icons text-gray-400 text-lg">lock_outline</i>
+              </div>
+              <input
+                type="password"
+                id="password"
+                formControlName="password"
+                placeholder="Choose a password"
+                class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors text-sm"
+              />
+            </div>
+            @if (registerForm.get('password')?.hasError('required') && registerForm.get('password')?.touched) {
+              <p class="mt-1 text-xs sm:text-sm text-red-600">Password is required</p>
+            }
+            @if (registerForm.get('password')?.hasError('minlength') && registerForm.get('password')?.touched) {
+              <p class="mt-1 text-xs sm:text-sm text-red-600">Password must be at least 6 characters</p>
+            }
+          </div>
+
+          <div>
+            <label for="confirmPassword" class="block text-xs sm:text-sm font-medium text-gray-700"
+              >Confirm Password</label
+            >
+            <div class="mt-1 relative">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <i class="material-icons text-gray-400 text-lg">lock</i>
+              </div>
+              <input
+                type="password"
+                id="confirmPassword"
+                formControlName="confirmPassword"
+                placeholder="Confirm your password"
+                class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors text-sm"
+              />
+            </div>
+            @if (registerForm.hasError('passwordMismatch') && registerForm.get('confirmPassword')?.touched) {
+              <p class="mt-1 text-xs sm:text-sm text-red-600">Passwords do not match</p>
+            }
+          </div>
+        </div>
+
+        <div>
+          <button
+            type="submit"
+            [disabled]="registerForm.invalid || isLoading()"
+            class="w-full flex justify-center items-center gap-2 py-2 sm:py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          >
+            @if (isLoading()) {
+              <i class="material-icons animate-spin text-base">refresh</i>
+              <span>Creating account...</span>
+            } @else {
+              <i class="material-icons text-base">how_to_reg</i>
+              <span>Register</span>
+            }
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-2 text-xs sm:text-sm">
+      <span class="text-gray-500">Already have an account?</span>
+      <a [routerLink]="['/login']" class="font-medium text-primary hover:text-primary-dark transition-colors">
+        Sign in
+      </a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,293 @@
+<div class="min-h-screen pt-6 sm:pt-8">
+  <div class="max-w-4xl mx-auto p-4 sm:p-6">
+    <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+      <!-- Profile Header -->
+      <div class="bg-primary text-white p-4 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-3 sm:gap-4">
+            <div
+              class="h-16 sm:h-24 w-16 sm:w-24 rounded-full bg-white flex items-center justify-center flex-shrink-0"
+              [class.text-primary]="user()?.profilePicture ?? null === null"
+              [style.background-image]="user()?.profilePicture ? 'url(' + user()?.profilePicture + ')' : ''"
+              [style.background-size]="'cover'"
+              [style.background-position]="'center'"
+            >
+              @if (!user()?.profilePicture) {
+                <span class="text-2xl sm:text-3xl font-bold">{{ user()?.initials }}</span>
+              }
+            </div>
+            <div>
+              <h1 class="text-lg sm:text-2xl font-bold">{{ user()?.fullName }}</h1>
+              <p class="text-xs sm:text-sm text-primary-lightest">{{ '@' + user()?.username }}</p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3">
+            @if (user()?.youtubeUrl) {
+              <a
+                [href]="user()!.youtubeUrl"
+                target="_blank"
+                class="px-3 py-1 bg-red-600 text-white rounded-md hover:bg-red-700 text-xs sm:text-sm flex items-center whitespace-nowrap transition-colors"
+              >
+                <i class="material-icons text-xs mr-1">play_circle_filled</i>
+                <span class="hidden sm:inline">YouTube Channel</span>
+              </a>
+            }
+            @if (isAuthUser()) {
+              <button class="text-white hover:text-primary-lightest transition-colors" (click)="startEditing()">
+                <i class="material-icons text-xl sm:text-2xl">edit</i>
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Content -->
+      <div class="p-4 sm:p-8">
+        <!-- User Information -->
+        <section class="mb-6 sm:mb-8">
+          <h2 class="text-lg sm:text-xl font-semibold text-text mb-3 sm:mb-4">Personal Information</h2>
+
+          @if (updateError()) {
+            <div class="bg-red-50 text-red-800 p-3 sm:p-4 rounded-lg border border-red-200 shadow-sm mb-4 text-sm">
+              <p>{{ updateError() }}</p>
+            </div>
+          }
+
+          @if (!isEditing()) {
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+              <div>
+                <label class="block text-xs sm:text-sm font-medium text-text-secondary">Member Since</label>
+                <p class="mt-1 text-text text-sm">
+                  {{ user()?.createdAt }}
+                </p>
+              </div>
+              @if (user()?.country) {
+                <div>
+                  <label class="block text-xs sm:text-sm font-medium text-text-secondary">Country</label>
+                  <p class="mt-1 text-text text-sm">
+                    <app-country-flag [countryCode]="user()!.country!"></app-country-flag>
+                  </p>
+                </div>
+              }
+              <div class="md:col-span-2">
+                <label class="block text-xs sm:text-sm font-medium text-text-secondary">Bio</label>
+                <p class="mt-1 text-text text-sm">
+                  {{ user()?.bio || 'No bio added yet.' }}
+                </p>
+              </div>
+            </div>
+          } @else {
+            <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="space-y-4 sm:space-y-6">
+              <div>
+                <label for="profilePicture" class="block text-xs sm:text-sm font-medium text-text-secondary"
+                  >Profile Picture</label
+                >
+                <div class="mt-2 flex items-center gap-x-3">
+                  @if (previewUrl()) {
+                    <div
+                      class="h-10 sm:h-12 w-10 sm:w-12 rounded-full bg-primary flex items-center justify-center overflow-hidden flex-shrink-0"
+                    >
+                      <img [src]="previewUrl()" class="h-full w-full object-cover" alt="Profile preview" />
+                    </div>
+                  } @else {
+                    <div
+                      class="h-10 sm:h-12 w-10 sm:w-12 rounded-full bg-primary flex items-center justify-center text-white flex-shrink-0"
+                    >
+                      <span class="text-sm sm:text-lg font-bold">{{ user()?.initials }}</span>
+                    </div>
+                  }
+                  <input
+                    #fileInput
+                    type="file"
+                    id="profilePicture"
+                    accept="image/*"
+                    class="sr-only"
+                    (change)="handleFileInput($event)"
+                  />
+                  <button
+                    type="button"
+                    (click)="triggerFileInput()"
+                    class="rounded-md bg-white px-2 sm:px-2.5 py-1 sm:py-1.5 text-xs sm:text-sm font-semibold text-text shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
+                  >
+                    Change
+                  </button>
+                </div>
+              </div>
+              <div>
+                <label for="bio" class="block text-xs sm:text-sm font-medium text-text-secondary">Bio</label>
+                <textarea
+                  id="bio"
+                  formControlName="bio"
+                  rows="4"
+                  class="mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary text-sm"
+                  placeholder="Tell us about yourself..."
+                ></textarea>
+              </div>
+              <div>
+                <label for="youtubeUrl" class="block text-xs sm:text-sm font-medium text-text-secondary"
+                  >YouTube URL</label
+                >
+                <input
+                  type="url"
+                  id="youtubeUrl"
+                  formControlName="youtube_url"
+                  class="mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary text-sm"
+                  placeholder="https://www.youtube.com/channel/..."
+                />
+              </div>
+              <div>
+                <label for="country" class="block text-xs sm:text-sm font-medium text-text-secondary">Country</label>
+                <div class="mt-1">
+                  <app-country-select formControlName="country"></app-country-select>
+                </div>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:justify-end gap-3">
+                <button
+                  type="button"
+                  (click)="cancelEditing()"
+                  class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-xs sm:text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
+                  [disabled]="isUpdating()"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  class="px-4 py-2 border border-transparent rounded-md shadow-sm text-xs sm:text-sm font-medium text-white bg-primary hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
+                  [disabled]="isUpdating() || profileForm.invalid"
+                >
+                  <span *ngIf="!isUpdating()">Save Changes</span>
+                  <span *ngIf="isUpdating()" class="flex items-center gap-2">
+                    <i class="material-icons animate-spin text-base">refresh</i>
+                    <span>Saving...</span>
+                  </span>
+                </button>
+              </div>
+            </form>
+          }
+        </section>
+
+        <!-- Change Password Section (only for auth user) -->
+        @if (isAuthUser()) {
+          <section class="mb-6 sm:mb-8 border-t pt-6 sm:pt-8">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg sm:text-xl font-semibold text-text">Security</h2>
+              @if (!showPasswordForm()) {
+                <button
+                  type="button"
+                  (click)="showPasswordForm.set(true)"
+                  class="px-3 py-1 bg-white text-text rounded-md hover:bg-gray-50 text-xs sm:text-sm border border-gray-300 shadow-sm"
+                >
+                  Change Password
+                </button>
+              }
+            </div>
+
+            @if (showPasswordForm()) {
+              <form
+                [formGroup]="passwordForm"
+                (ngSubmit)="changePassword()"
+                class="mt-4 sm:mt-6 space-y-4 sm:space-y-6"
+              >
+                <div>
+                  <label for="currentPassword" class="block text-xs sm:text-sm font-medium text-text-secondary"
+                    >Current Password</label
+                  >
+                  <input
+                    type="password"
+                    id="currentPassword"
+                    formControlName="current_password"
+                    class="mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary text-sm"
+                    placeholder="Enter your current password"
+                    required
+                  />
+                </div>
+                <div>
+                  <label for="newPassword" class="block text-xs sm:text-sm font-medium text-text-secondary"
+                    >New Password</label
+                  >
+                  <input
+                    type="password"
+                    id="newPassword"
+                    formControlName="new_password"
+                    class="mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary text-sm"
+                    placeholder="Enter your new password"
+                    required
+                  />
+                </div>
+                <div>
+                  <label for="confirmPassword" class="block text-xs sm:text-sm font-medium text-text-secondary"
+                    >Confirm New Password</label
+                  >
+                  <input
+                    type="password"
+                    id="confirmPassword"
+                    formControlName="new_password_confirm"
+                    class="mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary text-sm"
+                    placeholder="Confirm your new password"
+                    required
+                  />
+                </div>
+                <div class="flex flex-col sm:flex-row sm:justify-end gap-3">
+                  <button
+                    type="button"
+                    (click)="cancelPasswordChange()"
+                    class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-xs sm:text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
+                    [disabled]="isUpdating()"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    class="px-4 py-2 border border-transparent rounded-md shadow-sm text-xs sm:text-sm font-medium text-white bg-primary hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
+                    [disabled]="isUpdating() || passwordForm.invalid"
+                  >
+                    <span *ngIf="!isUpdating()">Change Password</span>
+                    <span *ngIf="isUpdating()" class="flex items-center gap-2">
+                      <i class="material-icons animate-spin text-base">refresh</i>
+                      <span>Changing...</span>
+                    </span>
+                  </button>
+                </div>
+              </form>
+            }
+          </section>
+        }
+
+        <!-- Recent Missions -->
+        <section>
+          <h2 class="text-lg sm:text-xl font-semibold text-text mb-3 sm:mb-4">Recent Missions</h2>
+          @if (recentMissions().length > 0) {
+            <div class="space-y-3 sm:space-y-4">
+              @for (mission of recentMissions(); track mission.title) {
+                <a [routerLink]="['/mission', mission.id]" class="block hover:shadow-md transition-shadow">
+                  <div class="bg-gray-50 p-3 sm:p-4 rounded-lg">
+                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
+                      <div class="flex-1">
+                        <h3 class="font-medium text-text hover:text-primary transition-colors text-sm sm:text-base">
+                          {{ mission.title }}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-600">
+                          Created: {{ mission.createdAt | date: 'mediumDate' }}
+                        </p>
+                        @if (mission.description) {
+                          <p class="text-xs sm:text-sm text-gray-700 mt-2">{{ mission.description }}</p>
+                        }
+                      </div>
+                      <span
+                        class="px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm bg-primary-lightest text-primary-dark whitespace-nowrap"
+                      >
+                        {{ 'Direct Line' }}
+                      </span>
+                    </div>
+                  </div>
+                </a>
+              }
+            </div>
+          } @else {
+            <p class="text-gray-600 text-sm">No missions completed yet.</p>
+          }
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

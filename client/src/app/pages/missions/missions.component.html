@@ -1,0 +1,46 @@
+<div class="min-h-screen bg-primary-lightest">
+  <div class="mx-auto p-2 sm:p-3">
+    <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+      <!-- Header -->
+      <div class="bg-primary text-white p-4 sm:p-8">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold">All Missions</h1>
+            <p class="text-xs sm:text-sm text-primary-lightest">
+              Explore all straight-line missions and their statistics
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="p-2 sm:p-4">
+        @if (error()) {
+          <div
+            class="flex gap-2 items-center bg-red-50 text-red-800 p-3 sm:p-4 rounded-lg border border-red-200 shadow-sm mb-6 text-sm"
+          >
+            <i class="material-icons text-red-500 flex-shrink-0">error_outline</i>
+            <p>{{ error() }}</p>
+          </div>
+        }
+
+        @if (isLoading()) {
+          <div class="flex justify-center items-center min-h-[200px]">
+            <div class="flex items-center gap-2 text-primary">
+              <i class="material-icons animate-spin">refresh</i>
+              <span class="text-sm">Loading missions...</span>
+            </div>
+          </div>
+        } @else {
+          <app-sortable-table
+            [columns]="columns"
+            [data]="getTableData()"
+            [linkPrefix]="'/mission'"
+            [initialSortKey]="'max_deviation'"
+            [initialSortDirection]="'asc'"
+          />
+        }
+      </div>
+    </div>
+  </div>
+</div>

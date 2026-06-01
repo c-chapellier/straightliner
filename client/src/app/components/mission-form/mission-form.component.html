@@ -1,0 +1,238 @@
+<div class="min-h-screen pt-6 sm:pt-8 bg-primary-lightest">
+  <div class="max-w-4xl mx-auto p-4 sm:p-6">
+    <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+      <!-- Header -->
+      <div class="bg-primary text-white p-4 sm:p-8">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold">{{ pageTitle() }}</h1>
+            <p class="text-xs sm:text-sm text-primary-lightest">{{ pageSubtitle() }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="p-4 sm:p-8">
+        <form [formGroup]="missionForm" (ngSubmit)="onSubmit()" class="max-w-2xl mx-auto">
+          <div class="mb-4 sm:mb-6">
+            <label for="title" class="block text-xs sm:text-sm font-medium text-gray-700">Title</label>
+            <input
+              type="text"
+              id="title"
+              formControlName="title"
+              class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-primary focus:ring-primary text-sm"
+            />
+            @if (missionForm.get('title')?.invalid && missionForm.get('title')?.touched) {
+              <div class="text-red-500 text-xs sm:text-sm mt-1">Title is required</div>
+            }
+          </div>
+
+          <div class="mb-4 sm:mb-6">
+            <label for="description" class="block text-xs sm:text-sm font-medium text-gray-700">Description</label>
+            <textarea
+              id="description"
+              formControlName="description"
+              rows="3"
+              class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-primary focus:ring-primary text-sm"
+            ></textarea>
+          </div>
+
+          <div class="mb-4 sm:mb-6">
+            <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-2">Mission Type</label>
+            <div class="flex gap-4">
+              <label class="flex items-center">
+                <input type="radio" formControlName="type" value="straight" class="mr-2" />
+                <span class="text-xs sm:text-sm">Straight Line</span>
+              </label>
+              <label class="flex items-center">
+                <input type="radio" formControlName="type" value="circle" class="mr-2" />
+                <span class="text-xs sm:text-sm">Circle</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-4 sm:mb-6">
+            <div>
+              <label for="missionDateStart" class="block text-xs sm:text-sm font-medium text-gray-700"
+                >Mission Start Date</label
+              >
+              <input
+                type="date"
+                id="missionDateStart"
+                formControlName="missionDateStart"
+                class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-primary focus:ring-primary text-sm"
+              />
+            </div>
+            <div>
+              <label for="missionDateEnd" class="block text-xs sm:text-sm font-medium text-gray-700"
+                >Mission End Date (optional)</label
+              >
+              <input
+                type="date"
+                id="missionDateEnd"
+                formControlName="missionDateEnd"
+                class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-primary focus:ring-primary text-sm"
+              />
+              <p class="text-xs text-gray-500 mt-1">Leave empty for single-day missions</p>
+            </div>
+          </div>
+
+          <div class="mb-4 sm:mb-6">
+            <label for="youtubeUrl" class="block text-xs sm:text-sm font-medium text-gray-700"
+              >YouTube URL (optional)</label
+            >
+            <input
+              type="url"
+              id="youtubeUrl"
+              formControlName="youtubeUrl"
+              placeholder="https://www.youtube.com/watch?v=..."
+              class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-primary focus:ring-primary text-sm"
+            />
+            <p class="text-xs text-gray-500 mt-1">Share a YouTube video of your mission</p>
+          </div>
+
+          <div class="mb-4 sm:mb-6">
+            <div class="flex items-center">
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="isGeodesic" formControlName="isGeodesic" class="sr-only peer" />
+                <div
+                  class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"
+                ></div>
+                <span class="ms-3 text-xs sm:text-sm font-medium text-gray-700">Geodesic Line</span>
+              </label>
+              <span
+                class="ml-2 text-xs text-gray-500"
+                title="A geodesic line follows the curvature of the Earth (shortest path on a sphere)"
+                >ⓘ</span
+              >
+            </div>
+          </div>
+
+          <span class="text-xs text-gray-500">Coordinates must be of </span>
+          <a href="https://applications.pgc.umn.edu/convert/" target="_blank" class="text-xs text-primary underline"
+            >DD format</a
+          >
+          <span class="text-xs text-gray-500 mb-2"> (ex. 49.54518996410852)</span>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-4 sm:mb-6">
+            <div>
+              <h3 class="text-base sm:text-lg font-medium mb-3 sm:mb-4">
+                @if (missionForm.get('type')?.value === 'circle') {
+                  Center
+                } @else {
+                  Start Point
+                }
+              </h3>
+              <div class="mb-3 sm:mb-4">
+                <label for="startLatitude" class="block text-xs sm:text-sm font-medium text-gray-700">Latitude</label>
+                <input
+                  type="number"
+                  id="startLatitude"
+                  formControlName="startLatitude"
+                  step="any"
+                  class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-primary focus:ring-primary text-sm"
+                />
+              </div>
+              <div>
+                <label for="startLongitude" class="block text-xs sm:text-sm font-medium text-gray-700">Longitude</label>
+                <input
+                  type="number"
+                  id="startLongitude"
+                  formControlName="startLongitude"
+                  step="any"
+                  class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-primary focus:ring-primary text-sm"
+                />
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-base sm:text-lg font-medium mb-3 sm:mb-4">
+                @if (missionForm.get('type')?.value === 'circle') {
+                  Start/End Point
+                } @else {
+                  End Point
+                }
+              </h3>
+              <div class="mb-3 sm:mb-4">
+                <label for="endLatitude" class="block text-xs sm:text-sm font-medium text-gray-700">Latitude</label>
+                <input
+                  type="number"
+                  id="endLatitude"
+                  formControlName="endLatitude"
+                  step="any"
+                  class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-primary focus:ring-primary text-sm"
+                />
+              </div>
+              <div>
+                <label for="endLongitude" class="block text-xs sm:text-sm font-medium text-gray-700">Longitude</label>
+                <input
+                  type="number"
+                  id="endLongitude"
+                  formControlName="endLongitude"
+                  step="any"
+                  class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-primary focus:ring-primary text-sm"
+                />
+              </div>
+            </div>
+          </div>
+
+          @if (missionForm.errors?.['samePoints'] && missionForm.touched) {
+            <div class="mb-4 p-3 text-red-700 bg-red-100 rounded-md border border-red-300 text-sm">
+              Start and end points must be different
+            </div>
+          }
+
+          @if (mode() === 'create') {
+            <div class="mb-4 sm:mb-6">
+              <label for="gpxFile" class="block text-xs sm:text-sm font-medium text-gray-700"
+                >GPX File (optional)</label
+              >
+              <input
+                type="file"
+                id="gpxFile"
+                accept=".gpx"
+                (change)="onFileSelected($event)"
+                class="mt-1 block w-full text-xs sm:text-sm text-gray-500 file:mr-2 sm:file:mr-4 file:py-1 sm:file:py-2 file:px-2 sm:file:px-4 file:rounded-md file:border-0 file:text-xs sm:file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-primary-dark"
+              />
+            </div>
+          }
+
+          @if (error()) {
+            <div class="mb-4 p-3 sm:p-4 text-red-700 bg-red-100 rounded-md text-sm">
+              {{ error() }}
+            </div>
+          }
+
+          <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+            <button
+              type="submit"
+              [disabled]="!missionForm.valid || isLoading()"
+              class="flex-1 bg-primary text-white py-2 sm:py-3 px-4 rounded-md hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:opacity-50 text-sm font-medium transition-colors"
+            >
+              @if (isLoading()) {
+                <span class="flex items-center justify-center gap-2">
+                  <span class="inline-block animate-spin rounded-full h-4 w-4 border-b-2 border-white"></span>
+                  <span class="hidden sm:inline">{{ mode() === 'create' ? 'Uploading' : 'Updating' }}...</span>
+                  <span class="sm:hidden">{{ mode() === 'create' ? 'Upload' : 'Update' }}...</span>
+                </span>
+              } @else {
+                {{ submitButtonText() }}
+              }
+            </button>
+
+            @if (mode() === 'edit') {
+              <button
+                type="button"
+                (click)="onDelete()"
+                [disabled]="isLoading()"
+                class="flex-1 sm:flex-none bg-red-600 text-white py-2 sm:py-3 px-4 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 disabled:opacity-50 text-sm font-medium transition-colors"
+              >
+                {{ isLoading() ? 'Deleting...' : 'Delete Mission' }}
+              </button>
+            }
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

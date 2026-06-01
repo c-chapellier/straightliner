@@ -1,0 +1,8 @@
+<app-mission-form
+  mode="edit"
+  [initialData]="initialFormData()"
+  [isLoading]="isLoading()"
+  [error]="error()"
+  (submitForm)="onMissionFormSubmit($event)"
+  (delete)="onDeleteMission()"
+/>

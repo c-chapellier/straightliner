@@ -1,0 +1,54 @@
+<div class="map-container w-full">
+  <div id="map" class="w-full h-full">
+    <div
+      id="mission-popup"
+      class="absolute bg-white rounded-lg shadow-lg p-3 sm:p-4 w-72 transform -translate-x-1/2 -translate-y-full mb-2 before:content-[''] before:absolute before:left-1/2 before:-bottom-2 before:w-4 before:h-4 before:bg-white before:transform before:-translate-x-1/2 before:rotate-45"
+      [class.hidden]="!overlayVisible()"
+    >
+      @if (selectedMission()) {
+        <div class="relative">
+          <button class="absolute top-0 right-0 text-gray-500 hover:text-gray-700 p-1" (click)="closeOverlay()">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+          <h3 class="text-base sm:text-lg font-semibold pr-6 mb-2">{{ selectedMission()!.title }}</h3>
+
+          @if (selectedMission()!.user.fullName) {
+            <div class="flex items-center mb-2">
+              <div
+                class="bg-primary rounded-full w-7 sm:w-8 h-7 sm:h-8 flex items-center justify-center text-white text-xs sm:text-sm font-medium mr-2 flex-shrink-0"
+              >
+                {{ selectedMission()!.user.initial }}
+              </div>
+              <div>
+                <p class="text-xs sm:text-sm font-medium">{{ selectedMission()!.user.fullName }}</p>
+                <p class="text-xs text-gray-500">{{ '@' + selectedMission()!.user.username }}</p>
+              </div>
+            </div>
+          }
+
+          @if (selectedMission()!.description) {
+            <p class="text-gray-600 text-xs sm:text-sm mb-3">
+              {{ selectedMission()!.formattedDescription(100) }}
+            </p>
+          }
+
+          <div class="mb-3 text-xs text-gray-500">
+            <i class="material-icons text-xs align-text-bottom mr-1">calendar_today</i>
+            {{ selectedMission()!.formattedCreatedAt() }}
+          </div>
+
+          <div class="mt-4">
+            <a
+              [routerLink]="['/mission', selectedMission()!.id]"
+              class="block w-full bg-primary text-white text-center py-2 px-4 rounded-lg hover:bg-primary-dark transition-colors text-xs sm:text-sm font-medium"
+            >
+              View Details
+            </a>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

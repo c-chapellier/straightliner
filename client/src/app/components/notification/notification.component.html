@@ -1,0 +1,27 @@
+<div class="fixed top-2 right-2 sm:top-4 sm:right-4 z-50 flex flex-col gap-2 max-w-sm px-2 sm:px-0">
+  @for (notification of notificationService.notifications$(); track notification.id) {
+    <div
+      [class]="getNotificationClass(notification.type)"
+      class="p-3 sm:p-4 rounded-lg shadow-lg flex items-center justify-between animate-slide-in text-sm sm:text-base"
+      role="alert"
+    >
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span [innerHTML]="getIcon(notification.type)" class="flex-shrink-0"></span>
+        <p class="font-medium line-clamp-2">{{ notification.message }}</p>
+      </div>
+      <button
+        (click)="notificationService.remove(notification.id)"
+        class="ml-2 sm:ml-4 text-current opacity-70 hover:opacity-100 transition-opacity flex-shrink-0"
+        aria-label="Close"
+      >
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+          <path
+            fill-rule="evenodd"
+            d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </button>
+    </div>
+  }
+</div>

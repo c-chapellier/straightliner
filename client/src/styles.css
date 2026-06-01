@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* Prevent zoom on input fields and double-tap zoom */
+input,
+textarea,
+select {
+  font-size: 16px !important; /* iOS requires minimum 16px to prevent auto-zoom */
+  touch-action: manipulation; /* Allow pan/zoom but disable double-tap zoom */
+}
+
+/* Prevent accidental zoom on double-tap */
+html,
+body {
+  touch-action: manipulation;
+}
+
+@theme {
+  --color-primary: rgb(86, 120, 70);
+  --color-primary-dark: color-mix(in srgb, var(--color-primary), black 20%);
+  --color-primary-light: color-mix(in srgb, var(--color-primary), white 30%);
+  --color-primary-lightest: color-mix(in srgb, var(--color-primary), white 90%);
+  --color-secondary: theme('colors.slate.600');
+  --color-accent: theme('colors.amber.500');
+  --color-success: theme('colors.emerald.500');
+  --color-error: theme('colors.red.500');
+  --color-warning: theme('colors.amber.500');
+  --color-background: theme('colors.slate.50');
+  --color-surface: theme('colors.white');
+  --color-text: theme('colors.slate.800');
+  --color-text-secondary: theme('colors.slate.600');
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  margin: 0;
+  padding: 0;
+}
+
+a, button {
+  transition: all 0.2s ease-in-out;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Mobile-first responsive utilities */
+@media (max-width: 640px) {
+  .hide-mobile {
+    display: none !important;
+  }
+
+  .text-4xl {
+    font-size: 1.875rem;
+  }
+
+  .text-3xl {
+    font-size: 1.5rem;
+  }
+
+  .text-2xl {
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 641px) {
+  .show-mobile-only {
+    display: none !important;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

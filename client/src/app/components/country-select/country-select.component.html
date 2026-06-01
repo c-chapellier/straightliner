@@ -1,0 +1,10 @@
+<select
+  [(ngModel)]="selectedCountry"
+  (change)="onSelectionChange(selectedCountry)"
+  class="w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary text-sm"
+>
+  <option value="">Select your country</option>
+  @for (country of countries; track country.code) {
+    <option [value]="country.code">{{ country.flag }} {{ country.name }}</option>
+  }
+</select>

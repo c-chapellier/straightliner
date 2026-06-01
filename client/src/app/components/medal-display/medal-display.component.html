@@ -1,0 +1,15 @@
+@if (hasMedal()) {
+  <div
+    class="medal-display flex items-center gap-1"
+    [class.cursor-pointer]="clickable()"
+    [class.hover:opacity-80]="clickable()"
+    (click)="onClick()"
+  >
+    @if (showIcon()) {
+      <i class="material-icons text-2xl" [ngClass]="medalColorClass()">military_tech</i>
+    }
+    @if (showName()) {
+      <span class="text-xs sm:text-sm font-medium text-gray-600 capitalize">{{ medalName() }}</span>
+    }
+  </div>
+}

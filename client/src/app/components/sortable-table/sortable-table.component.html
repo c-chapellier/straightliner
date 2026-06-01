@@ -1,0 +1,9 @@
+<ag-grid-angular
+  style="width: 100%"
+  [gridOptions]="gridOptions()"
+  [columnDefs]="columnDefs()"
+  [rowData]="rowData()"
+  [domLayout]="'autoHeight'"
+  (rowClicked)="onRowClicked($event)"
+  (gridReady)="onGridReady($event)"
+/>
